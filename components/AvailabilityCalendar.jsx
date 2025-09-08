@@ -1,8 +1,8 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { FaChevronLeft, FaChevronRight, FaCalendarAlt, FaCheck, FaTimes } from 'react-icons/fa';
 
-const AvailabilityCalendar = ({ roomId, onDateSelect, existingBookings = [] }) => {
+const AvailabilityCalendar = ({ onDateSelect, existingBookings = [] }) => {
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedDate, setSelectedDate] = useState(null);
 

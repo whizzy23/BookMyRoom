@@ -63,7 +63,7 @@ const DateFilter = () => {
         <div className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <label className="block text-sm font-medium text-gray-700 flex items-center">
+              <label className="flex text-sm font-medium text-gray-700 items-center">
                 <FaCalendarAlt className="mr-2 text-primary-500" />
                 Check-in Date
               </label>
@@ -77,7 +77,7 @@ const DateFilter = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="block text-sm font-medium text-gray-700 flex items-center">
+              <label className="flex text-sm font-medium text-gray-700 items-center">
                 <FaCalendarAlt className="mr-2 text-primary-500" />
                 Check-out Date
               </label>

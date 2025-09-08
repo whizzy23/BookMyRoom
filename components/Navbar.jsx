@@ -9,7 +9,7 @@ import { toast } from "react-toastify";
 import { useAuth } from "@/context/authContext";
 import { useState } from "react";
 
-const Header = () => {
+const Navbar = () => {
   const router = useRouter();
   const { isAuthenticated, setIsAuthenticated } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -175,4 +175,4 @@ const Header = () => {
   );
 };
 
-export default Header;
+export default Navbar;

@@ -1,6 +1,6 @@
 'use server';
 import { createAdminClient } from '@/config/appwrite';
-import { Account, ID } from 'node-appwrite';
+import { ID } from 'node-appwrite';
 
 export async function createUser(previousState, formData) {
   const name = formData.get('name');

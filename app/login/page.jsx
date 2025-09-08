@@ -41,7 +41,7 @@ const LoginPage = () => {
             <div className="space-y-2">
               <label
                 htmlFor="email"
-                className="block text-sm font-semibold text-gray-700 flex items-center space-x-2"
+                className="text-sm font-semibold text-gray-700 flex items-center space-x-2"
               >
                 <FaEnvelope className="w-4 h-4 text-primary-500" />
                 <span>Email Address</span>
@@ -60,7 +60,7 @@ const LoginPage = () => {
             <div className="space-y-2">
               <label
                 htmlFor="password"
-                className="block text-sm font-semibold text-gray-700 flex items-center space-x-2"
+                className="text-sm font-semibold text-gray-700 flex items-center space-x-2"
               >
                 <FaLock className="w-4 h-4 text-secondary-500" />
                 <span>Password</span>
@@ -113,11 +113,11 @@ const LoginPage = () => {
         <div className="text-center animate-fade-in-up">
           <p className="text-sm text-gray-500">
             By signing in, you agree to our{' '}
-            <Link href="/terms" className="text-primary-600 hover:text-primary-700 font-medium">
+            <Link href="#" className="text-primary-600 hover:text-primary-700 font-medium">
               Terms of Service
             </Link>{' '}
             and{' '}
-            <Link href="/privacy" className="text-primary-600 hover:text-primary-700 font-medium">
+            <Link href="#" className="text-primary-600 hover:text-primary-700 font-medium">
               Privacy Policy
             </Link>
           </p>

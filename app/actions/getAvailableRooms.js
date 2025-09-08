@@ -1,7 +1,6 @@
 'use server';
 
 import { createAdminClient } from '@/config/appwrite';
-import { Query } from 'node-appwrite';
 import { DateTime } from 'luxon';
 
 function toUTCDateTime(dateString) {
@@ -31,11 +30,7 @@ async function getAvailableRooms(checkIn, checkOut) {
 
     const availableRooms = rooms.filter(room => {
       let roomBookings;
-      if (typeof allBookings[0]?.room_id === 'object' && allBookings[0]?.room_id?.$id) {
-        roomBookings = allBookings.filter(booking => booking.room_id?.$id === room.$id);
-      } else {
-        roomBookings = allBookings.filter(booking => booking.room_id === room.$id);
-      }
+      roomBookings = allBookings.filter(booking => booking.room_id?.$id === room.$id);
       
       const hasConflict = roomBookings.some(booking => {
         const bookingCheckIn = toUTCDateTime(booking.check_in);

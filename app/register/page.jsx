@@ -38,7 +38,7 @@ const RegisterPage = () => {
             <div className="space-y-2">
               <label
                 htmlFor="name"
-                className="block text-sm font-semibold text-gray-700 flex items-center space-x-2"
+                className="text-sm font-semibold text-gray-700 flex items-center space-x-2"
               >
                 <FaUser className="w-4 h-4 text-primary-500" />
                 <span>Full Name</span>
@@ -57,7 +57,7 @@ const RegisterPage = () => {
             <div className="space-y-2">
               <label
                 htmlFor="email"
-                className="block text-sm font-semibold text-gray-700 flex items-center space-x-2"
+                className="text-sm font-semibold text-gray-700 flex items-center space-x-2"
               >
                 <FaEnvelope className="w-4 h-4 text-secondary-500" />
                 <span>Email Address</span>
@@ -76,7 +76,7 @@ const RegisterPage = () => {
             <div className="space-y-2">
               <label
                 htmlFor="password"
-                className="block text-sm font-semibold text-gray-700 flex items-center space-x-2"
+                className="text-sm font-semibold text-gray-700 flex items-center space-x-2"
               >
                 <FaLock className="w-4 h-4 text-accent-500" />
                 <span>Password</span>
@@ -95,7 +95,7 @@ const RegisterPage = () => {
             <div className="space-y-2">
               <label
                 htmlFor="confirm-password"
-                className="block text-sm font-semibold text-gray-700 flex items-center space-x-2"
+                className="text-sm font-semibold text-gray-700 flex items-center space-x-2"
               >
                 <FaLock className="w-4 h-4 text-warning-500" />
                 <span>Confirm Password</span>
@@ -148,11 +148,11 @@ const RegisterPage = () => {
         <div className="text-center animate-fade-in-up">
           <p className="text-sm text-gray-500">
             By creating an account, you agree to our{' '}
-            <Link href="/terms" className="text-secondary-600 hover:text-secondary-700 font-medium">
+            <Link href="#" className="text-secondary-600 hover:text-secondary-700 font-medium">
               Terms of Service
             </Link>{' '}
             and{' '}
-            <Link href="/privacy" className="text-secondary-600 hover:text-secondary-700 font-medium">
+            <Link href="#" className="text-secondary-600 hover:text-secondary-700 font-medium">
               Privacy Policy
             </Link>
           </p>

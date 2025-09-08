@@ -14,8 +14,7 @@ const RoomDetailsWrapper = ({ room, bookings }) => {
     <>
       {/* Availability Calendar */}
       <div className="mt-8">
-        <AvailabilityCalendar 
-          roomId={room.$id} 
+        <AvailabilityCalendar
           existingBookings={bookings}
           onDateSelect={handleDateSelect}
         />

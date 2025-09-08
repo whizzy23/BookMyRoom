@@ -1,6 +1,6 @@
 import { Inter } from "next/font/google";
-import Header from "@/components/header";
-import Footer from "@/components/footer";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import AuthWrapper from "@/components/AuthWrapper";
 import { ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
@@ -26,7 +26,7 @@ export default function RootLayout({ children }) {
               <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-r from-secondary-200/20 to-accent-200/20 rounded-full blur-3xl"></div>
             </div>
             
-            <Header />
+            <Navbar />
             <main className="min-h-[80vh] relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
               {children}
             </main>

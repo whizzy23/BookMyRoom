@@ -1,8 +1,6 @@
 'use server';
 
-import { createSessionClient } from "@/config/appwrite";
 import { cookies } from "next/headers";
-import { ID } from "node-appwrite";
 import { redirect } from "next/navigation";
 import checkAuth from "./checkAuth";
 import { revalidatePath } from "next/cache";
@@ -15,15 +13,12 @@ async function bookRoom(previousState, formData) {
       }
     
   try {
-    const { databases } = await createSessionClient(
-        sessionCookie.value
-      );
 
     const { user } = await checkAuth();
     if (!user){
-        return {
-        error: 'You must be togged in to book a room'
-        }
+      return {
+        error: "You must be togged in to book a room",
+      };
     }
 
     const checkInDate = formData.get('check_in_date');
@@ -46,20 +41,6 @@ async function bookRoom(previousState, formData) {
         error: 'This room is already booked for the selected time',
       };
     }
-
-    const bookingData = {
-        check_in : checkInDateTime,
-        check_out : checkOutDateTime,
-        user_id : user.id,
-        room_id: roomId,
-    };
-
-    const newBooking = await databases.createDocument(
-        process.env.NEXT_PUBLIC_APPWRITE_DATABASE,
-        process.env.NEXT_PUBLIC_APPWRITE_COLLECTION_BOOKINGS,
-        ID.unique(),
-        bookingData
-    );
 
     revalidatePath('/bookings', 'layout');
     return {
