@@ -1,7 +1,7 @@
 'use client';
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { useActionState } from "react";
+import { useActionState, useEffect, useState, useTransition } from "react";
+import AnimatedLoader from "./AnimatedLoader";
 import { toast } from "react-toastify";
 import bookRoom from "@/app/actions/bookRoom";
 import { FaCalendarAlt, FaClock, FaCheckCircle, FaInfoCircle } from "react-icons/fa";
@@ -9,6 +9,7 @@ import { FaCalendarAlt, FaClock, FaCheckCircle, FaInfoCircle } from "react-icons
 const BookingForm = ({ room, selectedDate = null }) => {
   const [state, formAction] = useActionState(bookRoom, {});
   const router = useRouter();
+  const [isPending, startTransition] = useTransition();
   const [formData, setFormData] = useState({
     check_in_date: '',
     check_in_time: '09:00',
@@ -87,7 +88,9 @@ const BookingForm = ({ room, selectedDate = null }) => {
           </div>
         )}
 
-        <form action={formAction} className="space-y-6">
+        <form action={(formData) => {
+          startTransition(() => formAction(formData));
+        }} className="space-y-6">
           <input type="hidden" name="room_id" value={room.$id} />
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -207,10 +210,17 @@ const BookingForm = ({ room, selectedDate = null }) => {
           <div className="pt-4">
             <button
               type="submit"
-              className="btn-primary w-full text-lg py-4 flex items-center justify-center space-x-3 group"
+              className="btn-primary w-full text-lg py-4 flex items-center justify-center space-x-3 group disabled:opacity-60 disabled:cursor-not-allowed"
+              disabled={isPending}
             >
-              <FaCheckCircle className="w-5 h-5 group-hover:scale-110 transition-transform duration-300" />
-              <span>Confirm Booking</span>
+              {isPending ? (
+                <AnimatedLoader variant="ring" size="sm" showText={false} />
+              ) : (
+                <>
+                  <FaCheckCircle className="w-5 h-5 group-hover:scale-110 transition-transform duration-300" />
+                  <span>Confirm Booking</span>
+                </>
+              )}
             </button>
           </div>
         </form>

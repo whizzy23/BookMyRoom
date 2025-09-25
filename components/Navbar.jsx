@@ -7,11 +7,12 @@ import {FaUser, FaSignInAlt, FaSignOutAlt, FaBuilding, FaBars, FaTimes} from "re
 import destroySession from "@/app/actions/destroySession";
 import { toast } from "react-toastify";
 import { useAuth } from "@/context/authContext";
+import AnimatedLoader from "./AnimatedLoader";
 import { useState } from "react";
 
 const Navbar = () => {
   const router = useRouter();
-  const { isAuthenticated, setIsAuthenticated } = useAuth();
+  const { isAuthenticated, setIsAuthenticated, loading } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const handleLogout = async () => {
@@ -27,6 +28,36 @@ const Navbar = () => {
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
+
+
+  if (loading) {
+    // Skeleton navbar (gray bars, shimmer effect)
+    return (
+      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200/50 shadow-soft animate-pulse">
+        <nav className="container-max px-4 sm:px-6 lg:px-8">
+          <div className="flex h-20 items-center justify-between">
+            <div className="flex items-center space-x-4">
+              <div className="h-12 w-12 bg-gray-200 rounded-md" />
+              <div className="hidden md:block">
+                <div className="h-6 w-32 bg-gray-200 rounded mb-2" />
+                <div className="h-4 w-40 bg-gray-100 rounded" />
+              </div>
+            </div>
+            <div className="hidden md:flex items-center space-x-4">
+              <div className="h-8 w-20 bg-gray-200 rounded" />
+              <div className="h-8 w-20 bg-gray-200 rounded" />
+              <div className="h-8 w-20 bg-gray-200 rounded" />
+            </div>
+            <div className="flex items-center space-x-3">
+              <div className="h-8 w-20 bg-gray-200 rounded" />
+              <div className="h-8 w-20 bg-gray-200 rounded" />
+              <div className="h-8 w-8 bg-gray-200 rounded-full" />
+            </div>
+          </div>
+        </nav>
+      </header>
+    );
+  }
 
   return (
     <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200/50 shadow-soft">

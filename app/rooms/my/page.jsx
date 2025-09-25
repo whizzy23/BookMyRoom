@@ -6,11 +6,13 @@ const MyRoomsPage = async () => {
   const rooms = await getMyRooms();
   return (
     <>
-      <Heading title="My Rooms" className="mb-12"/>
+      <Heading title="My Rooms" className="mb-12" />
       {rooms.length > 0 ? (
         rooms.map((room) => <MyRoomCard key={room.$id} room={room} />)
       ) : (
-        <p> You have no room listings </p>
+        <div className="flex items-center justify-center h-80">
+          <p className="text-gray-600 text-center">You do not have any rooms</p>
+        </div>
       )}
     </>
   );
